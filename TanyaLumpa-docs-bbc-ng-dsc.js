@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  const PLUGIN_ID = 'lampa_docs_bbc_ng_dsc';
-  const MENU_TITLE = 'Документалки';
+  const PLUGIN_ID = 'tanya_docs_collection';
+  const MENU_TITLE = 'Таня';
   const DOC_GENRE = '99';
   const BBC_NETWORKS = '4|332|3|100|285';
 
@@ -70,27 +70,14 @@
     });
   }
 
-  function registerPlugin() {
-    if (window[PLUGIN_ID]) return;
-    window[PLUGIN_ID] = true;
-
-    Lampa.Manifest.plugins = {
-      type: 'other',
-      version: '1.0.0',
-      name: 'Lampa-docs-bbc-ng-dsc',
-      description: 'Подборки документального кино: BBC, National Geographic, Discovery, Космос и История',
-      component: PLUGIN_ID
-    };
-
-    Lampa.Api.sources[PLUGIN_ID] = Object.assign({}, Lampa.Api.sources.tmdb, {
-      main: buildCatalog
-    });
+  function addMenuButton() {
+    if ($('.menu .menu__item[data-action="' + PLUGIN_ID + '"]').length) return;
 
     const menuButton = $(`
       <li class="menu__item selector" data-action="${PLUGIN_ID}">
         <div class="menu__ico">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
         </div>
         <div class="menu__text">${MENU_TITLE}</div>
@@ -107,7 +94,33 @@
       });
     });
 
-    $('.menu .menu__list').eq(0).append(menuButton);
+    const firstList = $('.menu .menu__list').eq(0);
+    const secondItem = firstList.find('.menu__item').eq(1);
+    if (secondItem.length) {
+      menuButton.insertAfter(secondItem);
+    } else {
+      firstList.append(menuButton);
+    }
+  }
+
+  function registerPlugin() {
+    if (window[PLUGIN_ID]) return;
+    window[PLUGIN_ID] = true;
+
+    Lampa.Manifest.plugins = {
+      type: 'other',
+      version: '1.0.1',
+      name: 'Таня — Документалки',
+      description: 'Подборки BBC, National Geographic, Discovery, Космос и История',
+      component: PLUGIN_ID
+    };
+
+    Lampa.Api.sources[PLUGIN_ID] = Object.assign({}, Lampa.Api.sources.tmdb, {
+      main: buildCatalog
+    });
+
+    addMenuButton();
+    setTimeout(addMenuButton, 1500);
   }
 
   if (window.appready) {
